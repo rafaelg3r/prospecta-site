@@ -12,22 +12,21 @@ export function AreaLinks() {
     <section id="areas" aria-labelledby="areas-title" className="relative py-16 md:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal>
-          <p className="font-display text-[0.85rem] font-light uppercase italic tracking-[0.42em] text-mute">Explore por área</p>
           <h2
             id="areas-title"
-            className="mt-4 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink"
+            className="text-balance font-display text-[clamp(2rem,4.2vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-ink"
           >
             <SplitText>
-              Escolha por onde <span className="text-violet pr-[0.06em] font-light italic">começar.</span>
+              O que pode entrar no seu <span className="text-violet pr-[0.06em] font-light italic">plano.</span>
             </SplitText>
           </h2>
-          <p className="mt-4 max-w-[52ch] text-mute">Cada área tem uma página com serviços, valores, portfólio e como trabalhamos.</p>
+          <p className="mt-4 max-w-[52ch] text-mute">Quatro áreas no mesmo estúdio. Toque em uma delas para ver os serviços e como trabalhamos.</p>
         </Reveal>
 
         <ul className="mt-10 border-t border-white/10 md:mt-14">
           {serviceCategories.map((c, i) => {
             const Icon = SERVICE_ICONS[c.slug];
-            const offers = c.offers.map((o) => o.short ?? o.name).join(", ");
+            const offers = c.offers.map((o) => o.name).join(", ");
             return (
               <Reveal as="li" key={c.slug} area={c.slug} delay={i * 0.06} y={16}>
                 <Link

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/cn";
-import { whatsappLink } from "@/lib/site";
+import { CTA_LABEL, whatsappLink } from "@/lib/site";
 
 type WhatsAppButtonProps = {
   label?: string;
@@ -10,10 +10,10 @@ type WhatsAppButtonProps = {
   className?: string;
 };
 
-// Every CTA on the site books a quote over WhatsApp. One label, one look.
+// Every CTA on the site requests the free analysis over WhatsApp. One label, one look.
 // Flat fill, no glow: on hover the label rolls and the arrow swaps (see .roll / .arrow-swap).
 export function WhatsAppButton({
-  label = "Agendar orçamento",
+  label = CTA_LABEL,
   message,
   variant = "primary",
   size = "md",

@@ -1,7 +1,6 @@
-// Source: Notion > Prospecta Work > Serviços (prices, all sold à la carte), the
+// Source: Notion > Prospecta Work > Serviços, the
 // area pages (Web Development, Design Studio, Vídeo & Roteiros, Estratégia
 // Digital) and Processos da Prospecta > SOPs & Checklists (process steps).
-import { formatPrice } from "@/lib/format";
 
 export type ServiceSlug = "web" | "design" | "video" | "estrategia";
 
@@ -10,12 +9,7 @@ export type ServiceOffer = {
   /** Shorter label for tight spots (floating tags on the area page). */
   short?: string;
   description: string;
-  /** BRL. Omit both for "sob orçamento"; omit only priceMax for "a partir de". */
-  priceMin?: number;
-  priceMax?: number;
-  /** Shown after the price, e.g. "por projeto". */
-  unit?: string;
-  /** Size of the project in a few words (site price cards). */
+  /** Size of the project in a few words (site cards). */
   scope?: string;
 };
 
@@ -34,7 +28,7 @@ export type ServiceCategory = {
   toolkit: { title: string; items: string[] };
   /** Team member slug, see src/content/team.ts. */
   owner: "rafael" | "alison";
-  inPackages: string;
+  inPlan: string;
 };
 
 export const serviceCategories: ServiceCategory[] = [
@@ -51,69 +45,55 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: "Landing Page",
         description: "Uma página focada em uma oferta e em um único próximo passo.",
-        priceMin: 890,
-        priceMax: 890,
-        unit: "por projeto",
         scope: "1 página, 1 oferta",
       },
       {
         name: "Site com mais páginas",
         short: "Mais páginas",
         description: "Mais de uma página, com os recursos que o seu negócio precisa.",
-        priceMin: 1290,
-        priceMax: 1290,
-        unit: "por projeto",
         scope: "Mais de uma página",
       },
       {
         name: "Site completo",
         description: "O site institucional inteiro: quem você é, o que oferece e como falar com você.",
-        priceMin: 2500,
-        priceMax: 2500,
-        unit: "por projeto",
         scope: "Site institucional inteiro",
       },
       {
         name: "Projeto web sob medida",
         short: "Sob medida",
         description: "Web apps e sistemas feitos do zero para uma necessidade específica.",
-        priceMin: 4500,
-        priceMax: 10000,
-        unit: "por projeto",
         scope: "Web app ou sistema",
       },
     ],
     process: ["Briefing", "Arquitetura", "Wireframe", "Design", "Desenvolvimento", "Conteúdo", "Responsividade", "SEO", "Testes", "Revisão", "Deploy"],
     toolkit: { title: "Em todo site", items: ["SEO", "Performance", "Responsividade", "Integrações", "Deploy", "Manutenção"] },
     owner: "rafael",
-    inPackages: "O Prospecta Launch já inclui site ou landing page. Com os outros pacotes, o site é contratado à parte.",
+    inPlan: "Um site rende mais com design, conteúdo e estratégia trabalhando a favor dele.",
   },
   {
     slug: "estrategia",
     name: "Estratégia",
     description: "Clareza sobre onde sua marca está e para onde ela precisa ir.",
-    seoTitle: "Diagnóstico e estratégia digital",
+    seoTitle: "Estratégia digital para empresas",
     headline: "Um plano claro antes de",
     headlineAccent: "produzir.",
     intro:
       "Entendemos seu mercado, seu público e seus concorrentes para decidir onde investir, o que comunicar e como medir o resultado.",
     offers: [
       {
-        name: "Diagnóstico Digital",
-        description: "Um raio-x da sua presença online e do que está travando a captação de clientes.",
-        priceMin: 297,
-        priceMax: 497,
-        unit: "por projeto",
+        name: "Estratégia Digital",
+        description: "Posicionamento, canais e metas claras para a sua marca.",
       },
       {
-        name: "Estratégia Digital",
-        description: "Posicionamento, canais e metas claras, acompanhadas com métricas.",
-        priceMin: 800,
-        priceMax: 2000,
-        unit: "por mês",
+        name: "Planejamento de conteúdo",
+        description: "Pilares e calendário editorial para saber o que publicar e por quê.",
+      },
+      {
+        name: "Acompanhamento de métricas",
+        description: "Números revisados com você para decidir o próximo passo.",
       },
     ],
-    process: ["Diagnóstico", "Estratégia", "Plano de ação", "Métricas"],
+    process: ["Análise", "Estratégia", "Plano de ação", "Métricas"],
     toolkit: {
       title: "No que trabalhamos",
       items: [
@@ -131,7 +111,7 @@ export const serviceCategories: ServiceCategory[] = [
       ],
     },
     owner: "alison",
-    inPackages: "Estratégia faz parte dos pacotes Crescimento e Autoridade, e o Launch começa por um Diagnóstico Digital.",
+    inPlan: "A estratégia dá direção ao site, aos posts e aos vídeos do seu plano.",
   },
   {
     slug: "design",
@@ -146,16 +126,10 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: "Post profissional",
         description: "Uma peça pronta para o feed, com copy e direção visual.",
-        priceMin: 120,
-        priceMax: 180,
-        unit: "por post",
       },
       {
         name: "Carrossel",
         description: "Conteúdo em sequência, pensado para ser salvo e compartilhado.",
-        priceMin: 250,
-        priceMax: 400,
-        unit: "por carrossel",
       },
       {
         name: "Identidade visual",
@@ -168,7 +142,7 @@ export const serviceCategories: ServiceCategory[] = [
       items: ["Posts", "Carrosséis", "Identidades visuais", "Direção visual", "Referências", "Biblioteca visual"],
     },
     owner: "rafael",
-    inPackages: "Posts e carrosséis fazem parte de todos os pacotes mensais, com planejamento por trás.",
+    inPlan: "Posts e carrosséis funcionam melhor com planejamento por trás.",
   },
   {
     slug: "video",
@@ -183,32 +157,20 @@ export const serviceCategories: ServiceCategory[] = [
       {
         name: "Roteiro",
         description: "A ideia, o gancho e a chamada para ação escritos para o seu público.",
-        priceMin: 80,
-        priceMax: 150,
-        unit: "por roteiro",
       },
       {
         name: "Edição de Reel",
         description: "Corte, ritmo e acabamento pensados para o formato vertical.",
-        priceMin: 150,
-        priceMax: 350,
-        unit: "por Reel",
       },
     ],
     process: ["Ideia", "Hook", "Roteiro", "Gravação", "Edição", "Revisão", "Aprovação", "Entrega"],
     toolkit: { title: "Em cada vídeo", items: ["Roteiros", "Hooks", "CTAs", "Storytelling", "Edição", "Referências"] },
     owner: "alison",
-    inPackages: "Roteiros e Reels fazem parte de todos os pacotes mensais.",
+    inPlan: "Roteiros e Reels ganham força junto com os posts e a estratégia.",
   },
 ];
 
 export const serviceHref = (slug: ServiceSlug) => `/servicos/${slug}`;
-
-export function offerPrice({ priceMin, priceMax }: ServiceOffer) {
-  if (priceMin === undefined) return "Sob orçamento";
-  if (priceMax === undefined) return `A partir de ${formatPrice(priceMin)}`;
-  return formatPrice(priceMin, priceMax);
-}
 
 export const marqueeItems = [
   "Sites",

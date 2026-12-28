@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-28T23:10:13.772Z",
+        "reason": "project CLAUDE.md: brand rules define text-metal, text-violet and text-accent-gradient for headings"
+      }
+    ]
+  }
+}

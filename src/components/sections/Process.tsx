@@ -4,12 +4,13 @@ import { m, useScroll, useSpring, useTransform, type MotionValue } from "motion/
 import { useRef } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
+import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 
 const STEPS = [
-  { name: "Diagnóstico", text: "Entendemos seu negócio, seu público e onde você está perdendo clientes hoje." },
-  { name: "Estratégia", text: "Definimos o objetivo, o posicionamento e as métricas que vamos acompanhar juntos." },
-  { name: "Produção", text: "Criamos site, posts, carrosséis, roteiros e Reels pensados para converter." },
-  { name: "Revisão", text: "Medimos os resultados, revisamos com você e ajustamos a rota." },
+  { name: "Análise gratuita", text: "Olhamos sua empresa, seu público e sua presença digital para ver o que pode melhorar." },
+  { name: "Plano personalizado", text: "Escolhemos os serviços certos para o seu momento e apresentamos tudo em uma proposta." },
+  { name: "Produção", text: "Criamos o que está no plano, seja um site, posts, vídeos ou tudo junto." },
+  { name: "Acompanhamento", text: "Nos planos mensais, medimos os resultados e ajustamos o plano com você." },
 ];
 
 // Arc: quadratic curve from (20,100) through control (500,-40) to (980,100) in a 1000x120 box.
@@ -39,14 +40,17 @@ export function Process() {
   const draw = useSpring(scrollYProgress, { stiffness: 90, damping: 26, restDelta: 0.001 });
 
   return (
-    <section id="metodo" className="py-24 md:py-36">
+    <section id="como-funciona" className="py-24 md:py-36">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <Reveal className="max-w-3xl">
           <h2 className="font-display text-[clamp(2.4rem,5.4vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-ink">
             <SplitText>
-              Um método claro, do primeiro contato ao <span className="text-violet pr-[0.06em] font-light italic">resultado.</span>
+              Primeiro a análise, depois o <span className="text-violet pr-[0.06em] font-light italic">plano.</span>
             </SplitText>
           </h2>
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-mute">
+            Você não precisa saber qual serviço contratar. A gente descobre isso com você.
+          </p>
         </Reveal>
 
         <div ref={ref} className="mt-16 md:mt-24">
@@ -82,12 +86,16 @@ export function Process() {
                   aria-hidden
                   className="absolute -left-[calc(2rem+5px)] top-3 size-2.5 rounded-full bg-brand-300 ring-4 ring-void lg:hidden"
                 />
-                <h3 className="font-display text-3xl font-semibold tracking-[-0.02em] text-ink md:text-4xl">{step.name}</h3>
+                <h3 className="font-display text-3xl font-semibold tracking-[-0.02em] text-ink lg:text-[1.4rem] xl:text-[1.75rem]">{step.name}</h3>
                 <p className="mt-3 leading-relaxed text-mute lg:mx-auto lg:max-w-[28ch]">{step.text}</p>
               </Reveal>
             ))}
           </ol>
         </div>
+
+        <Reveal className="mt-14 flex lg:mt-16 lg:justify-center">
+          <WhatsAppButton />
+        </Reveal>
       </div>
     </section>
   );

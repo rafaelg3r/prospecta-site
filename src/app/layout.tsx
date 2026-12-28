@@ -21,7 +21,7 @@ const manrope = Manrope({
 });
 
 const description =
-  "Agência de design e presença digital. Transformamos presença online em aquisição e conversão de clientes, com sites, conteúdo e estratégia.";
+  "Solicite uma análise gratuita da sua empresa e receba um plano personalizado, com serviços de site, design, vídeo ou estratégia.";
 
 export const metadata: Metadata = {
   // Set NEXT_PUBLIC_SITE_URL to the real domain before deploying so share previews resolve.
