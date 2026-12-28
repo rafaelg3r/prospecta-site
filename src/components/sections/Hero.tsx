@@ -45,9 +45,9 @@ export function Hero() {
             </MaskLine>
           </h1>
 
-          <p className="intro-fade mt-7 max-w-[36ch] text-lg leading-relaxed text-mute md:text-xl" style={delay(0.65)}>
-            Site, conteúdo e estratégia trabalhando juntos para sua empresa aparecer para quem já procura o que você vende, e
-            transformar essa atenção em conversas no WhatsApp.
+          <p className="intro-fade mt-7 max-w-[40ch] text-lg leading-relaxed text-mute md:text-xl" style={delay(0.65)}>
+            Analisamos sua empresa de graça e montamos um plano personalizado, só com o que ela precisa. Pode ter
+            site, design, vídeo ou estratégia.
           </p>
 
           <div
@@ -58,10 +58,10 @@ export function Hero() {
               <WhatsAppButton size="lg" />
             </Magnetic>
             <a
-              href="#pacotes"
+              href="#como-funciona"
               className="group inline-flex h-14 items-center gap-2 rounded-full px-4 text-base font-semibold text-ink transition-colors hover:text-brand-300"
             >
-              Ver pacotes
+              Como funciona
               <ArrowDownRight
                 weight="bold"
                 className="size-5 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:translate-y-0.5"

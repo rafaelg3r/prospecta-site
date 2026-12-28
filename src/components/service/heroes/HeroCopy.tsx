@@ -3,9 +3,7 @@ import { SERVICE_ICONS } from "@/components/ui/service-icons";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import type { ServiceCategory } from "@/content/services";
 import { cn } from "@/lib/cn";
-
-export const areaQuote = (area: ServiceCategory) =>
-  `Olá, Prospecta! Vim pelo site e gostaria de agendar um orçamento de ${area.slug === "web" ? "um site" : area.name.toLowerCase()}.`;
+import { interestMessage } from "@/lib/site";
 
 // Text half of every area hero: area badge, headline, intro and the two actions.
 export function HeroCopy({ area, align = "left", className }: { area: ServiceCategory; align?: "left" | "center"; className?: string }) {
@@ -26,12 +24,12 @@ export function HeroCopy({ area, align = "left", className }: { area: ServiceCat
       <p className={cn("mt-7 max-w-[44ch] text-lg leading-relaxed text-mute md:text-xl", center && "mx-auto")}>{area.intro}</p>
 
       <div className={cn("mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4", center && "items-center sm:justify-center")}>
-        <WhatsAppButton size="lg" message={areaQuote(area)} />
+        <WhatsAppButton size="lg" message={interestMessage(area.slug === "web" ? "site" : area.name.toLowerCase())} />
         <a
-          href="#servicos-e-valores"
+          href="#servicos"
           className="group inline-flex h-14 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 text-base font-semibold text-ink transition-colors hover:text-accent-light"
         >
-          Ver serviços e valores
+          Ver serviços
           <ArrowDown weight="bold" className="size-5 transition-transform duration-300 ease-out-expo group-hover:translate-y-0.5" aria-hidden />
         </a>
       </div>

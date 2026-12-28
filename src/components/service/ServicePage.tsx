@@ -7,7 +7,7 @@ import { SERVICE_ICONS } from "@/components/ui/service-icons";
 import { DesignGallery } from "@/components/sections/services/DesignGallery";
 import { WebShowcase } from "@/components/sections/services/WebShowcase";
 import { AreaNav } from "@/components/service/AreaNav";
-import { DiagnosticMap } from "@/components/service/DiagnosticMap";
+import { AnalysisMap } from "@/components/service/AnalysisMap";
 import { DesignHero } from "@/components/service/heroes/DesignHero";
 import { StrategyHero } from "@/components/service/heroes/StrategyHero";
 import { VideoHero } from "@/components/service/heroes/VideoHero";
@@ -17,14 +17,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitText } from "@/components/ui/SplitText";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { DESIGN_INSTAGRAM_URL } from "@/content/portfolio";
-import { offerPrice, serviceCategories, serviceHref, type ServiceCategory } from "@/content/services";
+import { serviceCategories, serviceHref, type ServiceCategory } from "@/content/services";
 import { teamMember } from "@/content/team";
-import { whatsappLink } from "@/lib/site";
+import { CTA_LABEL, interestMessage, whatsappLink } from "@/lib/site";
 
 // Source: Notion > Processos da Prospecta > SOPs (same closing criteria on every process).
 const DONE_CRITERIA = ["Entrega revisada", "Aprovação registrada", "Próximo passo definido"];
-
-const quoteMessage = (what: string) => `Olá, Prospecta! Vim pelo site e gostaria de agendar um orçamento de ${what}.`;
 
 function SectionHeading({ eyebrow, children, intro }: { eyebrow: string; children: ReactNode; intro?: string }) {
   return (
@@ -59,7 +57,7 @@ function Showcase({ area }: { area: ServiceCategory }) {
     case "design":
       return (
         <>
-          <SectionHeading eyebrow="Portfólio" intro="Posts criados para o Instagram. Passe o cursor para abrir o leque.">
+          <SectionHeading eyebrow="Portfólio" intro="Posts criados para o Instagram. Toque em um deles para ampliar.">
             Peças feitas <Accent>por aqui.</Accent>
           </SectionHeading>
           <Reveal delay={0.1} className="mt-10 min-w-0 md:mt-16">
@@ -93,13 +91,13 @@ function Showcase({ area }: { area: ServiceCategory }) {
       return (
         <>
           <SectionHeading
-            eyebrow="Diagnóstico Digital"
-            intro="O diagnóstico é o ponto de partida. Estes são os capítulos do relatório que você recebe."
+            eyebrow="Análise gratuita"
+            intro="A análise da sua empresa é o ponto de partida. Com ela, sabemos o que colocar no plano."
           >
             Tudo o que olhamos antes de <Accent>recomendar.</Accent>
           </SectionHeading>
           <div className="mt-14 md:mt-20">
-            <DiagnosticMap />
+            <AnalysisMap />
           </div>
         </>
       );
@@ -129,12 +127,12 @@ export function ServicePage({ area }: { area: ServiceCategory }) {
         <AreaNav current={area.slug} />
         <AreaHero area={area} />
 
-        {/* Services and prices */}
-        <section id="servicos-e-valores" className="py-20 md:py-32">
+        {/* Services */}
+        <section id="servicos" className="py-20 md:py-32">
           <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              eyebrow="Serviços e valores"
-              intro="Todos podem ser contratados de forma avulsa. Quando há faixa, o valor final depende do escopo e é confirmado no orçamento."
+              eyebrow="Serviços"
+              intro="Toque no que interessa para pedir a análise gratuita. Se ainda não sabe, a gente descobre com você."
             >
               O que fazemos em <Accent>{area.name.toLowerCase()}.</Accent>
             </SectionHeading>
@@ -143,7 +141,7 @@ export function ServicePage({ area }: { area: ServiceCategory }) {
               {area.offers.map((offer, i) => (
                 <Reveal as="li" key={offer.name} delay={i * 0.06} className="h-full">
                   <a
-                    href={whatsappLink(quoteMessage(offer.name))}
+                    href={whatsappLink(interestMessage(offer.name))}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group card-area flex h-full flex-col overflow-hidden rounded-3xl p-7 hover:border-accent/40 sm:p-9"
@@ -162,16 +160,10 @@ export function ServicePage({ area }: { area: ServiceCategory }) {
                     <h3 className="mt-10 font-display text-[1.7rem] font-semibold leading-tight tracking-[-0.02em] text-ink">{offer.name}</h3>
                     <p className="mt-3 text-lg leading-relaxed text-mute">{offer.description}</p>
                     <div className="mt-auto pt-8">
-                      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-t border-white/10 pt-6">
-                        <p>
-                          <span className="block font-display text-2xl font-semibold tracking-[-0.02em] text-ink">{offerPrice(offer)}</span>
-                          {offer.unit && offer.priceMin !== undefined && <span className="text-sm text-mute">{offer.unit}</span>}
-                        </p>
-                        <span className="text-sm font-semibold text-accent-light transition-colors group-hover:text-white">
-                          Agendar orçamento
-                          <span className="sr-only"> de {offer.name} pelo WhatsApp</span>
-                        </span>
-                      </div>
+                      <p className="border-t border-white/10 pt-6 font-semibold text-accent-light transition-colors group-hover:text-white">
+                        {CTA_LABEL}
+                        <span className="sr-only"> com interesse em {offer.name}, pelo WhatsApp</span>
+                      </p>
                     </div>
                   </a>
                 </Reveal>
@@ -249,7 +241,7 @@ export function ServicePage({ area }: { area: ServiceCategory }) {
           </div>
         </section>
 
-        {/* Monthly packages */}
+        {/* Part of a personalised plan */}
         <section className="py-12 md:py-20">
           <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
             <Reveal className="card-accent relative isolate overflow-hidden rounded-3xl p-8 sm:p-12">
@@ -257,17 +249,14 @@ export function ServicePage({ area }: { area: ServiceCategory }) {
                 aria-hidden
                 className="pointer-events-none absolute -right-24 -top-24 -z-10 size-80 rounded-full border border-white/15 [box-shadow:0_0_0_36px_rgb(255_255_255/0.035),0_0_0_80px_rgb(255_255_255/0.02)]"
               />
-              <p className="font-display text-[0.8rem] font-light uppercase italic tracking-[0.36em] text-white/70">Também todo mês</p>
+              <p className="font-display text-[0.8rem] font-light uppercase italic tracking-[0.36em] text-white/70">No seu plano</p>
               <p className="mt-4 max-w-[30ch] font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-semibold leading-[1.1] tracking-[-0.025em]">
-                {area.inPackages}
+                {area.inPlan}
               </p>
               <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                <WhatsAppButton
-                  variant="light"
-                  message="Olá, Prospecta! Vim pelo site e gostaria de agendar um orçamento de um pacote mensal."
-                />
-                <Link href="/#pacotes" className="group inline-flex items-center gap-2 px-2 font-semibold text-white transition-colors hover:text-brand-200">
-                  Ver pacotes mensais
+                <WhatsAppButton variant="light" />
+                <Link href="/#plano" className="group inline-flex items-center gap-2 px-2 font-semibold text-white transition-colors hover:text-brand-200">
+                  Ver exemplos de plano
                   <ArrowRight weight="bold" className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
                 </Link>
               </div>

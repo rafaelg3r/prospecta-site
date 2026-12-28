@@ -4,24 +4,28 @@ import { SplitText } from "@/components/ui/SplitText";
 
 const FAQ = [
   {
-    q: "Preciso fechar um pacote mensal?",
-    a: "Não. Todos os serviços podem ser contratados de forma avulsa, como um site, uma landing page, um carrossel ou um diagnóstico digital. Os pacotes são para quem quer acompanhamento contínuo.",
+    q: "A análise é gratuita mesmo?",
+    a: "Sim. Você não paga pela análise e só contrata se o plano fizer sentido para a sua empresa.",
   },
   {
-    q: "Vocês fazem o site e também o conteúdo?",
-    a: "Sim. Web, design, vídeo e estratégia acontecem no mesmo estúdio, então site, posts e Reels falam a mesma língua.",
+    q: "O que vocês analisam?",
+    a: "Seu negócio, seu público, seus concorrentes e sua presença digital atual, como site e redes sociais. Com isso, vemos o que já funciona e o que falta.",
   },
   {
-    q: "Por onde a gente começa?",
-    a: "Por uma conversa no WhatsApp. Entendemos o momento da sua empresa e indicamos o caminho: um serviço pontual, um site, um pacote mensal ou um diagnóstico digital.",
+    q: "Como é montado o plano personalizado?",
+    a: "A análise mostra o que falta, e escolhemos os serviços a partir disso. Pode ser um projeto único, como um site, ou um acompanhamento mensal.",
+  },
+  {
+    q: "Já sei o que quero. Posso pedir só um serviço?",
+    a: "Pode. Conte no WhatsApp o que você quer, e montamos um plano só com esse serviço.",
+  },
+  {
+    q: "Quanto custa?",
+    a: "Depende do que entra no seu plano. Depois da análise, você recebe uma proposta com o escopo e o valor antes de decidir.",
   },
   {
     q: "Como vocês medem o resultado?",
     a: "Antes de começar, definimos com você o objetivo e as métricas que importam. Depois, revisamos os números em uma cadência combinada e ajustamos a estratégia.",
-  },
-  {
-    q: "Os valores podem variar?",
-    a: "Os pacotes mensais têm preço fixo. Sites e serviços avulsos são cobrados por projeto e, quando há faixa, o preço final depende do escopo e é confirmado na proposta, depois de entendermos o momento do seu negócio.",
   },
 ];
 

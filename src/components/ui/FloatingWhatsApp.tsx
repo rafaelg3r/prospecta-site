@@ -3,7 +3,7 @@
 import { WhatsappLogo } from "@phosphor-icons/react";
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
-import { whatsappLink } from "@/lib/site";
+import { CTA_LABEL, whatsappLink } from "@/lib/site";
 
 // Appears once the hero (and its own CTA) has scrolled away.
 export function FloatingWhatsApp() {
@@ -23,7 +23,7 @@ export function FloatingWhatsApp() {
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Agendar orçamento pelo WhatsApp"
+          aria-label={`${CTA_LABEL} pelo WhatsApp`}
           initial={{ opacity: 0, scale: 0.6, y: 16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 16 }}

@@ -19,12 +19,12 @@ export const webProjects: WebProject[] = [
     image: "/work/site-domhygino.webp",
   },
   {
-    slug: "boxstore",
-    name: "BOX! Store",
-    kind: "Site de loja",
-    summary: "Moda masculina premium no noroeste gaúcho. Visual editorial para apresentar coleções, lojas e o Clube VIP.",
-    url: "https://box-store-orcin.vercel.app/",
-    image: "/work/site-boxstore.webp",
+    slug: "loom",
+    name: "Loom",
+    kind: "Landing page",
+    summary: "Showroom de iluminação, automação e áudio e vídeo em Santa Rosa. Fotos em tela cheia para mostrar os ambientes.",
+    url: "https://loom-next.vercel.app/",
+    image: "/work/site-loom.webp",
   },
   {
     slug: "cristina",
@@ -36,16 +36,17 @@ export const webProjects: WebProject[] = [
   },
 ];
 
-export type DesignPiece = { slug: string; title: string; image: string };
+export type DesignPiece = { slug: string; title: string; image: string; large: string };
 
+// From @rafaeldacostadesign, @prospecta_studio (Confiança) and Plenora (Controle) (768x960 cards and 1440x1800 enlarged, from the 2160x2700 originals).
 export const designPieces: DesignPiece[] = [
-  { slug: "monte", title: "Monte", image: "/work/post-monte.webp" },
-  { slug: "riscos", title: "Riscos", image: "/work/post-riscos.webp" },
-  { slug: "autentico", title: "Autêntico", image: "/work/post-autentico.webp" },
-  { slug: "dominio-visual", title: "Domínio Visual", image: "/work/post-dominio-visual.webp" },
-  { slug: "disciplina", title: "Disciplina", image: "/work/post-disciplina.webp" },
-  { slug: "explorar", title: "Explorar", image: "/work/post-explorar.webp" },
-  { slug: "experiencia", title: "Experiência", image: "/work/post-experiencia.webp" },
+  { slug: "velocidade", title: "Velocidade", image: "/work/post-velocidade.webp", large: "/work/post-velocidade-lg.webp" },
+  { slug: "presente", title: "Presente", image: "/work/post-presente.webp", large: "/work/post-presente-lg.webp" },
+  { slug: "vibecoder", title: "Vibecoder", image: "/work/post-vibecoder.webp", large: "/work/post-vibecoder-lg.webp" },
+  { slug: "skills", title: "Skills", image: "/work/post-skills.webp", large: "/work/post-skills-lg.webp" },
+  { slug: "controle", title: "Controle", image: "/work/post-controle.webp", large: "/work/post-controle-lg.webp" },
+  { slug: "confianca", title: "Confiança", image: "/work/post-confianca.webp", large: "/work/post-confianca-lg.webp" },
+  { slug: "autentico", title: "Autêntico", image: "/work/post-autentico.webp", large: "/work/post-autentico-lg.webp" },
 ];
 
 export const DESIGN_INSTAGRAM_URL = "https://www.instagram.com/rafaeldacostadesign/";

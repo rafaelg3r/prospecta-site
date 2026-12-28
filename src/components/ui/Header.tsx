@@ -10,7 +10,7 @@ import { SERVICE_ICONS } from "@/components/ui/service-icons";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { serviceCategories, serviceHref } from "@/content/services";
 import { cn } from "@/lib/cn";
-import { NAV_LINKS, whatsappLink } from "@/lib/site";
+import { CTA_LABEL, NAV_LINKS, whatsappLink } from "@/lib/site";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -53,7 +53,7 @@ function ServicesMenu() {
         aria-controls="menu-servicos"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[0.92rem] font-medium transition-colors hover:text-ink",
+          "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.92rem] xl:px-4 font-medium transition-colors hover:text-ink",
           open ? "text-ink" : "text-mute",
         )}
       >
@@ -109,7 +109,7 @@ function ServicesMenu() {
                 })}
               </ul>
               <div className="flex items-center justify-between border-t border-white/10 bg-white/[0.03] px-7 py-4 text-sm">
-                <span className="text-mute">Avulsos ou em pacote mensal.</span>
+                <span className="text-mute">Combinados no plano da sua empresa.</span>
                 <Link href="/#servicos" onClick={close} className="font-semibold text-brand-200 transition-colors hover:text-white">
                   Ver todos os serviços
                 </Link>
@@ -227,7 +227,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="whitespace-nowrap rounded-full px-4 py-2 text-[0.92rem] font-medium text-mute transition-colors hover:text-ink"
+                  className="whitespace-nowrap rounded-full px-2.5 py-2 text-[0.92rem] xl:px-4 font-medium text-mute transition-colors hover:text-ink"
                 >
                   {link.label}
                 </Link>
@@ -243,7 +243,7 @@ export function Header() {
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Agendar orçamento pelo WhatsApp"
+              aria-label={`${CTA_LABEL} pelo WhatsApp`}
               className="inline-flex size-10 items-center justify-center rounded-full bg-brand-500 text-white active:scale-[0.96] md:hidden"
             >
               <WhatsappLogo weight="fill" className="size-5" aria-hidden />

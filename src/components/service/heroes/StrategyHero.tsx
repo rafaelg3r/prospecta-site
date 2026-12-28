@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
-// Targets on the radar: chapters of the Diagnóstico Digital (Notion). Positions in % of the radar box.
+// Targets on the radar: what the free analysis looks at. Positions in % of the radar box.
 const TARGETS = [
   { label: "Público", left: 66, top: 26, side: "left" },
   { label: "Concorrentes", left: 24, top: 38, side: "right" },
@@ -17,7 +17,7 @@ const TARGETS = [
 const RINGS = [60, 120, 180, 240];
 const TICKS = Array.from({ length: 72 }, (_, i) => i * 5);
 
-// "Radar": the market scanned in a sweep, with the diagnostic chapters lighting up as targets.
+// "Radar": the market scanned in a sweep, with the analysis topics lighting up as targets.
 export function StrategyHero({ area }: { area: ServiceCategory }) {
   return (
     <section className="relative isolate overflow-hidden">

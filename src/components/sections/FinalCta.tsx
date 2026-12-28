@@ -27,7 +27,7 @@ export function FinalCta() {
 
         <Reveal delay={0.2}>
           <p className="mx-auto mt-7 max-w-[44ch] text-lg leading-relaxed text-mute md:text-xl">
-            Conte o momento do seu negócio. A gente responde com o caminho certo para ele.
+            Conte o momento da sua empresa. Fazemos a análise de graça e voltamos com um plano feito para ela.
           </p>
         </Reveal>
 

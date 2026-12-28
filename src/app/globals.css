@@ -299,8 +299,13 @@ section[id] {
 
 /*
   Design gallery: a scroll-snap strip on small screens; on desktop the posts
-  fan out like a hand of cards (--o = offset from the centre card).
+  fan out like a hand of cards (--o = offset from the centre card). Each post
+  has a fixed slot that takes the pointer, and only the card inside it moves,
+  so a growing card never covers its neighbours' hover area.
 */
+.design-gallery {
+  container-type: inline-size;
+}
 .design-fan {
   display: flex;
   gap: 1rem;
@@ -313,43 +318,161 @@ section[id] {
 .design-fan::-webkit-scrollbar {
   display: none;
 }
-.design-card {
+.design-slot {
   flex: 0 0 auto;
   width: min(62vw, 250px);
   aspect-ratio: 4 / 5;
-  margin: 0;
   scroll-snap-align: center;
+  border-radius: 1rem;
+  cursor: zoom-in;
+}
+.design-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 1rem;
   box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
+.design-zoom {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: #fff;
+  background: rgb(6 2 15 / 0.78);
+}
 @media (min-width: 1024px) {
   .design-fan {
-    position: relative;
-    display: block;
+    --slot: clamp(40px, 7.6cqi, 84px);
+    --aside: clamp(50px, 8.5cqi, 90px);
+    justify-content: center;
+    gap: 0;
     height: 480px;
     margin: 0;
     padding: 0;
     overflow: visible;
+  }
+  .design-slot {
+    --push: 0px;
+    position: relative;
+    z-index: var(--z);
+    width: var(--slot);
+    height: 100%;
+    aspect-ratio: auto;
+    outline: none;
+  }
+  /* The outer cards stick out of their slots: extend the pointer area over them. */
+  .design-slot:first-child::before,
+  .design-slot:last-child::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 100%;
+    width: 85px;
+  }
+  .design-slot:last-child::before {
+    right: auto;
+    left: 100%;
   }
   .design-card {
     position: absolute;
     top: 50%;
     left: 50%;
     width: 215px;
-    z-index: var(--z);
-    transform: translate(-50%, -50%) translateX(calc(var(--o) * 56px)) translateY(calc(var(--o) * var(--o) * 6px))
-      rotate(calc(var(--o) * 7deg));
+    height: auto;
+    aspect-ratio: 4 / 5;
+    pointer-events: none;
+    transform: translate(-50%, -50%) translateY(calc(var(--o) * var(--o) * 6px)) rotate(calc(var(--o) * 6deg));
     transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
   }
-  .design-fan:hover .design-card {
-    transform: translate(-50%, -50%) translateX(calc(var(--o) * 92px)) translateY(calc(var(--o) * var(--o) * 3px))
+  /* Dims the cards that are not in focus (opacity only, no filter). */
+  .design-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #06020f;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out-expo);
+  }
+  .design-zoom {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .design-fan:has(.design-slot:is(:hover, :focus-visible)) .design-card {
+    transform: translate(-50%, -50%) translateX(var(--push)) translateY(calc(var(--o) * var(--o) * 3px))
       rotate(calc(var(--o) * 4deg));
   }
-  .design-fan .design-card:hover {
+  .design-fan:has(.design-slot:is(:hover, :focus-visible)) .design-card::after {
+    opacity: 0.55;
+  }
+  .design-slot:has(~ .design-slot:is(:hover, :focus-visible)) {
+    --push: calc(var(--aside) * -1);
+  }
+  .design-slot:is(:hover, :focus-visible) ~ .design-slot {
+    --push: var(--aside);
+  }
+  .design-slot:is(:hover, :focus-visible) {
     z-index: 30;
-    transform: translate(-50%, -50%) translateX(calc(var(--o) * 92px)) translateY(-26px) rotate(0deg) scale(1.08);
+  }
+  .design-fan .design-slot.design-slot:is(:hover, :focus-visible) .design-card {
+    transform: translate(-50%, -50%) scale(1.45);
     box-shadow: 0 34px 60px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.22);
   }
+  .design-fan .design-slot.design-slot:is(:hover, :focus-visible) .design-card::after {
+    opacity: 0;
+  }
+  .design-slot:focus-visible .design-card {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .design-slot:is(:hover, :focus-visible) .design-zoom {
+    opacity: 1;
+  }
+}
+
+/* Enlarged post: full-screen native dialog. */
+.design-viewer[open] {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  background: rgb(6 2 15 / 0.96);
+}
+.design-viewer::backdrop {
+  background: transparent;
+}
+.design-viewer > img {
+  width: min(100%, calc((100dvh - 8rem) * 0.8));
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 1rem;
+  background-size: cover;
+  touch-action: pan-y pinch-zoom; /* horizontal swipes change the post */
+}
+html:has(.design-viewer[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .design-viewer[open] { animation: design-viewer-in 0.3s var(--ease-out-expo); }
+}
+@keyframes design-viewer-in {
+  from { opacity: 0; }
 }
 
 /* Reel anatomy (Vídeo page): looping playhead, same scaleX trick as the showcase timer. */

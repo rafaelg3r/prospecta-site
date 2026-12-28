@@ -10,11 +10,9 @@ import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { DESIGN_INSTAGRAM_URL } from "@/content/portfolio";
 import { serviceCategories, type ServiceCategory } from "@/content/services";
 import { cn } from "@/lib/cn";
-import { whatsappLink } from "@/lib/site";
+import { interestMessage, whatsappLink } from "@/lib/site";
 
 const category = (slug: ServiceCategory["slug"]) => serviceCategories.find((c) => c.slug === slug)!;
-
-const quoteMessage = (what: string) => `Olá, Prospecta! Vim pelo site e gostaria de agendar um orçamento de ${what}.`;
 
 function CategoryHeading({ slug, onViolet = false }: { slug: ServiceCategory["slug"]; onViolet?: boolean }) {
   const Icon = SERVICE_ICONS[slug];
@@ -33,14 +31,14 @@ function CategoryHeading({ slug, onViolet = false }: { slug: ServiceCategory["sl
   );
 }
 
-// Each service is a direct "book a quote for X" link.
+// Each service opens the free analysis request with that interest filled in.
 function ServiceChips({ slug, onViolet = false }: { slug: ServiceCategory["slug"]; onViolet?: boolean }) {
   return (
     <ul className="mt-7 flex flex-wrap gap-2">
       {category(slug).offers.map(({ name: service }) => (
         <li key={service}>
           <a
-            href={whatsappLink(quoteMessage(service))}
+            href={whatsappLink(interestMessage(service))}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
@@ -52,7 +50,7 @@ function ServiceChips({ slug, onViolet = false }: { slug: ServiceCategory["slug"
           >
             {service}
             <ArrowUpRight weight="bold" className="size-3.5 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
-            <span className="sr-only"> (agendar orçamento pelo WhatsApp)</span>
+            <span className="sr-only"> (solicitar análise gratuita pelo WhatsApp)</span>
           </a>
         </li>
       ))}
@@ -83,7 +81,7 @@ export function Services() {
             </SplitText>
           </h2>
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-mute">
-            Contrate de forma avulsa ou dentro de um pacote mensal. Veja alguns trabalhos e toque em um serviço para agendar seu orçamento.
+            Site, design, vídeo e estratégia feitos pelo mesmo estúdio. Veja alguns trabalhos.
           </p>
         </Reveal>
 
@@ -93,12 +91,12 @@ export function Services() {
             <CategoryHeading slug="web" />
             <ServiceChips slug="web" />
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <WhatsAppButton message={quoteMessage("um site")} />
+              <WhatsAppButton message={interestMessage("site")} />
               <a
                 href="#sites"
                 className="group inline-flex items-center gap-2 px-2 font-semibold text-brand-200 transition-colors hover:text-white"
               >
-                Ver preços dos sites
+                Ver tipos de site
                 <ArrowDownRight
                   weight="bold"
                   className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:translate-y-0.5"
@@ -118,7 +116,7 @@ export function Services() {
             <CategoryHeading slug="design" />
             <ServiceChips slug="design" />
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <WhatsAppButton message={quoteMessage("design")} />
+              <WhatsAppButton message={interestMessage("design")} />
               <a
                 href={DESIGN_INSTAGRAM_URL}
                 target="_blank"
@@ -145,7 +143,7 @@ export function Services() {
               <Step title="Entrega">Vídeo pronto para publicar no seu perfil.</Step>
             </ol>
             <ServiceChips slug="video" onViolet />
-            <WhatsAppButton variant="light" className="mt-9" message={quoteMessage("vídeo")} />
+            <WhatsAppButton variant="light" className="mt-9" message={interestMessage("vídeo")} />
           </Reveal>
 
           <Reveal delay={0.1} area="estrategia" className="card-area overflow-hidden rounded-3xl p-7 sm:p-10">
@@ -155,11 +153,12 @@ export function Services() {
             />
             <CategoryHeading slug="estrategia" />
             <ol className="mt-8 space-y-5 text-ink">
-              <Step title="Diagnóstico Digital">Um raio-x da sua presença online e do que está travando a captação de clientes.</Step>
-              <Step title="Estratégia Digital">Posicionamento, canais e metas claras, acompanhadas com métricas.</Step>
+              <Step title="Direção">Posicionamento, canais e metas claras para a sua marca.</Step>
+              <Step title="Conteúdo">Pilares e calendário editorial para saber o que publicar.</Step>
+              <Step title="Métricas">Números revisados com você para decidir o próximo passo.</Step>
             </ol>
             <ServiceChips slug="estrategia" />
-            <WhatsAppButton className="mt-9" message={quoteMessage("estratégia digital")} />
+            <WhatsAppButton className="mt-9" message={interestMessage("estratégia digital")} />
           </Reveal>
         </div>
       </div>
